@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --dark:#1E1E10;--olive:#3D4A10;--green:#7A9C20;--lime:#B8D400;
+    --gold:#C89A28;--cream:#F8F6EE;--cream2:#EEE8D0;--pale:#F2F7E0;
+    --text:#1E1E10;--sub:#3D4A10;--light:#7A9C20;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--text);line-height:1.8;overflow-x:hidden;}
+  .serif{font-family:'Noto Serif JP',serif;}
+
+  .hero{min-height:100vh;background:var(--dark);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:80px 24px;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 85% 15%,rgba(184,212,0,.18) 0%,transparent 55%),radial-gradient(ellipse 50% 60% at 15% 85%,rgba(212,120,42,.12) 0%,transparent 55%);}
+  .hero-pat{position:absolute;inset:0;opacity:.03;background-image:repeating-linear-gradient(45deg,#B8D400 0,#B8D400 1px,transparent 1px,transparent 24px),repeating-linear-gradient(-45deg,#B8D400 0,#B8D400 1px,transparent 1px,transparent 24px);}
+  .hero-content{text-align:center;position:relative;z-index:2;max-width:780px;}
+  .hero-logo{margin-bottom:44px;}
+  .hero-logo img{height:68px;filter:brightness(0) invert(1);opacity:.9;}
+  .hero-eye{display:inline-block;font-size:10px;letter-spacing:.35em;color:var(--lime);border:1px solid rgba(184,212,0,.35);padding:6px 20px;margin-bottom:40px;font-weight:300;}
+  .hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(26px,4.5vw,46px);font-weight:300;color:#F2F7E0;line-height:1.75;margin-bottom:14px;}
+  .hero h1 span{background:linear-gradient(90deg,var(--lime),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:500;}
+  .hero-sub{font-size:13px;color:rgba(242,247,224,.6);letter-spacing:.06em;margin-bottom:0;font-weight:300;}
+  .hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(242,247,224,.35);font-size:9px;letter-spacing:.25em;animation:fu 2s infinite;}
+  .scroll-ln{width:1px;height:40px;background:linear-gradient(to bottom,transparent,rgba(184,212,0,.4));}
+  @keyframes fu{0%,100%{opacity:.4;transform:translateX(-50%) translateY(0);}50%{opacity:.9;transform:translateX(-50%) translateY(-6px);}}
+
+  section{padding:100px 24px;}
+  .container{max-width:900px;margin:0 auto;}
+  .cw{max-width:1040px;margin:0 auto;}
+  .slabel{font-size:10px;letter-spacing:.35em;color:var(--green);margin-bottom:20px;display:block;text-align:center;}
+  .stitle{font-family:'Noto Serif JP',serif;font-size:clamp(22px,3.5vw,34px);font-weight:400;color:var(--dark);line-height:1.7;text-align:center;margin-bottom:16px;}
+  .stitle span{color:var(--green);}
+  .sdesc{font-size:14px;color:var(--sub);text-align:center;line-height:2;max-width:560px;margin:0 auto 60px;font-weight:300;}
+  .divider{width:40px;height:1px;background:var(--lime);margin:0 auto 48px;}
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+
+  /* WHY */
+  .why-sec{background:var(--cream);}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--cream2);}
+  .why-card{background:var(--cream);padding:48px 36px;transition:background .3s;}
+  .why-card:hover{background:var(--pale);}
+  .why-num{font-family:'Noto Serif JP',serif;font-size:40px;font-weight:300;color:var(--lime);line-height:1;margin-bottom:20px;}
+  .why-card h3{font-family:'Noto Serif JP',serif;font-size:17px;font-weight:500;color:var(--dark);margin-bottom:12px;line-height:1.6;}
+  .why-card p{font-size:13px;color:var(--sub);line-height:2;font-weight:300;}
+
+  /* BENEFITS */
+  .benefits-sec{background:var(--pale);}
+  .benefits-date{font-size:12px;color:var(--light);text-align:center;letter-spacing:.1em;margin-bottom:52px;font-weight:300;}
+  .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
+  @media(max-width:680px){.benefit-grid{grid-template-columns:1fr;}}
+  .benefit-card{background:#fff;border-radius:12px;padding:40px 28px 36px;text-align:center;box-shadow:0 2px 12px rgba(61,74,16,.06);transition:transform .25s,box-shadow .25s;}
+  .benefit-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(61,74,16,.1);}
+  .benefit-icon{font-size:40px;margin-bottom:18px;display:block;line-height:1;}
+  .benefit-card h3{font-family:'Noto Serif JP',serif;font-size:16px;font-weight:500;color:var(--dark);margin-bottom:12px;line-height:1.5;}
+  .benefit-card p{font-size:12px;color:var(--sub);line-height:1.95;font-weight:300;text-align:left;}
+  .special-card{background:linear-gradient(135deg,#F5F0D0,#FDF8E8);border:1px solid rgba(200,154,40,.4);border-radius:12px;padding:44px 40px;text-align:center;position:relative;box-shadow:0 2px 12px rgba(200,154,40,.1);max-width:420px;margin:0 auto;}
+  .special-card::before{content:'★ SPECIAL BENEFIT';position:absolute;top:-1px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.25em;background:linear-gradient(90deg,var(--lime),var(--gold));color:var(--dark);padding:4px 18px;font-weight:500;white-space:nowrap;border-radius:0 0 6px 6px;}
+  .special-icon{font-size:36px;margin-bottom:14px;display:block;}
+  .special-card h3{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:500;color:var(--olive);margin-bottom:10px;}
+  .special-card p{font-size:13px;color:var(--sub);line-height:1.9;font-weight:300;}
+
+  /* PRICE */
+  .price-sec{background:var(--cream);}
+  .price-wrap{max-width:620px;margin:0 auto;}
+  .price-checklist{margin-bottom:40px;}
+  .price-check-item{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(184,212,0,.2);}
+  .price-check-item:last-child{border-bottom:none;}
+  .price-check-item svg{flex-shrink:0;width:18px;height:18px;}
+  .price-check-item span{font-size:15px;color:var(--dark);font-weight:300;}
+  .price-divider{width:100%;height:1px;background:rgba(200,154,40,.3);margin:40px 0;}
+  .price-label{font-size:11px;letter-spacing:.25em;color:var(--green);display:block;text-align:center;margin-bottom:16px;}
+  .price-num{font-family:'Noto Serif JP',serif;font-size:clamp(52px,10vw,80px);font-weight:300;color:var(--gold);line-height:1;text-align:center;margin-bottom:8px;}
+  .price-num span{font-size:18px;font-weight:300;color:var(--sub);}
+  .price-tax{font-size:12px;color:var(--light);text-align:center;margin-bottom:36px;font-weight:300;}
+  .rejoin-note{background:rgba(184,212,0,.08);border:1px solid rgba(184,212,0,.25);padding:24px 28px;margin-bottom:16px;}
+  .rejoin-note-head{font-size:11px;letter-spacing:.2em;color:var(--green);margin-bottom:10px;display:block;}
+  .rejoin-note p{font-size:13px;color:var(--sub);line-height:1.95;font-weight:300;}
+  .rejoin-note p strong{color:var(--olive);font-weight:500;}
+  .cancel-note{background:rgba(200,154,40,.06);border:1px solid rgba(200,154,40,.2);padding:18px 28px;display:flex;align-items:flex-start;gap:12px;}
+  .cancel-note svg{flex-shrink:0;width:16px;height:16px;margin-top:2px;}
+  .cancel-note p{font-size:12px;color:var(--sub);line-height:1.9;font-weight:300;}
+  .cancel-note p strong{color:var(--olive);font-weight:500;}
+
+  /* FAQ */
+  .faq-sec{background:var(--cream2);}
+  .faq-list{margin-top:48px;display:flex;flex-direction:column;gap:2px;}
+  .faq-item{background:var(--cream);overflow:hidden;}
+  .faq-q{width:100%;text-align:left;padding:24px 32px;font-family:'Noto Serif JP',serif;font-size:15px;font-weight:400;color:var(--dark);background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:background .2s;}
+  .faq-q:hover{background:var(--pale);}
+  .faq-icon{flex-shrink:0;width:20px;height:20px;border:1px solid var(--lime);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--green);transition:transform .3s;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;padding:0 32px;}
+  .faq-a.open{max-height:300px;padding:0 32px 24px;}
+  .faq-a p{font-size:13px;color:var(--sub);line-height:2;font-weight:300;border-left:2px solid var(--lime);padding-left:16px;}
+
+  /* CLOSING */
+  .closing-sec{background:var(--dark);text-align:center;padding:120px 24px;position:relative;overflow:hidden;}
+  .closing-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 30% 30%,rgba(184,212,0,.12) 0%,transparent 60%),radial-gradient(ellipse 40% 50% at 75% 70%,rgba(212,120,42,.08) 0%,transparent 60%);}
+  .closing-sec .slabel{color:rgba(184,212,0,.5);}
+  .closing-title{font-family:'Noto Serif JP',serif;font-size:clamp(24px,4vw,40px);font-weight:300;color:var(--pale);line-height:1.7;position:relative;z-index:2;}
+  .closing-title span{background:linear-gradient(90deg,var(--lime),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:500;}
+  .closing-sub{font-size:13px;color:rgba(242,247,224,.5);margin-top:16px;line-height:2;position:relative;z-index:2;font-weight:300;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pat"></div>
+  <div class="hero-content">
+    <div class="hero-logo">
+      <img src="/mnt/user-data/uploads/logo2_color.jpg" alt="MITASU" onerror="this.style.display='none'">
+    </div>
+    <div class="hero-eye">ADVANCE COURSE</div>
+    <h1 class="serif">
+      薬膳は、<span>学び続けることで</span><br>
+      はじめて、暮らしに根づく。
+    </h1>
+    <p class="hero-sub">自分のために、家族のために、大切な人のために。<br>仲間とともに、学びの旅を続けませんか。</p>
+  </div>
+  <div class="hero-scroll"><div class="scroll-ln"></div><span>scroll</span></div>
+</section>
+
+<!-- WHY -->
+<section class="why-sec">
+  <div class="container">
+    <span class="slabel fade-in">WHY CONTINUE</span>
+    <h2 class="stitle fade-in serif">学ぶほどに、<span>できることが広がる</span></h2>
+    <p class="sdesc fade-in">薬膳の知識は、テキストの中だけでは完成しません。<br>季節とともに重ね、日常の中で使ってこそ、本物の力になります。</p>
+  </div>
+  <div class="cw">
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-num serif">01</div>
+        <h3>季節に合わせた学びが深まる</h3>
+        <p>春夏秋冬、それぞれの季節に合った薬膳の使い方を、実際の生活の中で体感しながら学べます。</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num serif">02</div>
+        <h3>家族の変化に対応できる</h3>
+        <p>子どもの成長、パートナーの体調、親の老い。変わりゆく家族の状態に合わせて、薬膳を活かす力がつきます。</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num serif">03</div>
+        <h3>知識が「使える技術」になる</h3>
+        <p>繰り返し学ぶことで知識が体に染み込み、「何を食べればいいか」が自然と判断できるようになります。</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num serif">04</div>
+        <h3>仲間がいるから続けられる</h3>
+        <p>同じ想いを持つ仲間と学ぶ環境が、学びへのモチベーションを長続きさせる一番の秘訣です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-sec" id="benefits">
+  <div class="container">
+    <span class="slabel fade-in">MEMBER BENEFITS</span>
+    <h2 class="stitle fade-in serif">継続メンバーの<span>特典内容</span></h2>
+    <p class="benefits-date fade-in">2025年12月現在</p>
+    <div class="benefit-grid fade-in">
+      <div class="benefit-card">
+        <span class="benefit-icon">📖</span>
+        <h3>月2回のセミナー</h3>
+        <p>旬の食材や季節の養生法など、実践的なテーマで深く学べます。知識をそのまま日常の食卓に活かせる内容です。</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">📺</span>
+        <h3>月1回のYouTubeライブ</h3>
+        <p>カジュアルな雰囲気で、プライベートやビジネスのことも相談できるライブ配信。酔っぱLiveだってあります！</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🍲</span>
+        <h3>月1本の薬膳レシピ</h3>
+        <p>季節に合わせた、すぐに実践できるオリジナルレシピをお届け。今月の体と食材をつなぐ一品です。</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">☀️</span>
+        <h3>朝活でのアウトプット</h3>
+        <p>学びを定着させる、継続的なアウトプットの習慣。仲間と一緒に朝の時間を使って、知識を自分のものにしていきます。</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🎉</span>
+        <h3>メンバー主催セミナー</h3>
+        <p>不定期で開催される会員主催のセミナー。マヤ暦、星読み、栄養学など、多彩なテーマで学べます。</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🎊</span>
+        <h3>不定期イベント</h3>
+        <p>リアルランチ会やZOOM忘年会など、楽しい交流の場。オンラインだけじゃない、温かいつながりを育てます。</p>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="special-card">
+        <span class="special-icon">✨</span>
+        <h3>年1〜2回の個別セッション</h3>
+        <p>佐藤との1対1で、あなたの疑問や課題を解決。体質のこと、家族への薬膳の活かし方、続けていく中での悩みなど、何でもじっくりお話しできます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="price-sec" id="price">
+  <div class="container">
+    <span class="slabel fade-in">MEMBERSHIP FEE</span>
+    <h2 class="stitle fade-in serif">料金</h2>
+    <div class="divider"></div>
+    <div class="price-wrap fade-in">
+      <div class="price-checklist">
+        <div class="price-check-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B8D400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>月2回のセミナー</span>
+        </div>
+        <div class="price-check-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B8D400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>月1回のYouTubeライブ</span>
+        </div>
+        <div class="price-check-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B8D400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>月1本の薬膳レシピ</span>
+        </div>
+        <div class="price-check-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B8D400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>朝活でのアウトプット習慣</span>
+        </div>
+        <div class="price-check-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B8D400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>不定期イベント参加</span>
+        </div>
+        <div class="price-check-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C89A28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span style="color:var(--olive);font-weight:500;">年1〜2回の個別セッション ✨</span>
+        </div>
+      </div>
+      <div class="price-divider"></div>
+      <span class="price-label">継続メンバー月額</span>
+      <div class="price-num serif">¥15,000<span> / 月</span></div>
+      <p class="price-tax">（税抜）</p>
+      <div class="rejoin-note">
+        <span class="rejoin-note-head">— いったん離れた方へ —</span>
+        <p>アドバンスコース修了後に少し間を置いてから参加していただいても大歓迎です。ただし、再参加の場合は<strong>最低6ヶ月の継続</strong>をお願いしています。また、再参加時は内容や料金が変更されている場合がありますので、最新情報はお問い合わせよりご確認ください。</p>
+      </div>
+      <div class="cancel-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C89A28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>退会をご希望の場合は、<strong>退会希望月の前月15日まで</strong>にお申し出ください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="container">
+    <span class="slabel fade-in">FAQ</span>
+    <h2 class="stitle fade-in serif">よくある質問</h2>
+    <div class="divider"></div>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>アドバンスコース修了からしばらく経ちますが、ついていけますか？</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a"><p>もちろんです。毎月テーマを絞って学ぶ構成になっており、久しぶりに学びを再開する方も無理なく入っていただけます。仲間やセミナーで一緒に確認しながら進められます。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>仕事や育児で忙しく、毎月コンスタントに参加できるか不安です。</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a"><p>セミナーはアーカイブで後から視聴できます。参加できない月があっても大丈夫。自分のペースで、無理なく続けることを大切にしています。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>いったん離れてから再参加はできますか？</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a"><p>できます。ただし再参加の場合は最低6ヶ月の継続をお願いしています。また、再参加時は内容や料金が変更されている場合がありますので、最新情報はお問い合わせください。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>個別セッションはどのように使うものですか？</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a"><p>佐藤との1対1で、学びの疑問・体質や家族の悩み・薬膳の実践での困りごとなど、何でもご相談いただけます。年に1〜2回、じっくりお話しする時間です。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>退会はいつでもできますか？</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a"><p>退会をご希望の場合は、退会希望月の前月15日までにお申し出ください。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing-sec">
+  <span class="slabel">MITASU</span>
+  <h2 class="closing-title serif">
+    さあ、<span>仲間と一緒に</span><br>
+    薬膳のある暮らしを続けていきましょう。
+  </h2>
+  <p class="closing-sub">一度身につけたら、一生使える。<br>その知識をもっと深く、もっと自分のものにするために。</p>
+</section>
+
+<script>
+function toggleFaq(btn){
+  const a=btn.nextElementSibling,icon=btn.querySelector('.faq-icon'),open=a.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(i=>{i.textContent='+';i.style.transform='none';});
+  if(!open){a.classList.add('open');icon.textContent='×';icon.style.transform='rotate(90deg)';}
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
